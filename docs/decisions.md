@@ -147,3 +147,19 @@ closed-loop inference on hardware goes through `lerobot-record --policy.path` /
 `lerobot-eval`, which run the maintained preprocessor→policy→postprocessor pipeline.
 `build_train_command`/`build_eval_command` are pure, unit-tested wrappers. Our
 `rollout`/`MockPolicy` remain for testing the loop mechanics without a model.
+
+## ROS 2 Jazzy as a bridge node on top of ArmDriver (not ros2_control, not a rewrite)
+Jazzy is the ROS 2 LTS for Ubuntu 24.04 and uses the system Python 3.12, matching
+our pin. The ROS layer is an `ament_python` package (`ros2/era_arm_ros/`) whose node
+wraps the existing Layer 2 `ArmDriver`. The firmware, protocol, and LeRobot workflow
+stay untouched, and ROS is optional. It exposes `/joint_states` plus a
+`FollowJointTrajectory` action server, so MoveIt can drive it with the simple
+controller manager. A ros2_control `SystemInterface` plugin was considered. It's the
+"proper" route, but it means C++ and duplicating the serial protocol, which isn't
+worth it while position control is still open-loop on the MCU. Unit conversion
+(deg ↔ rad) and trajectory interpolation live in a rclpy-free module, so they're
+tested in normal CI. A test also keeps the URDF's joint names and limits in sync with
+`protocol.py`. Revisit for ros2_control once closed-loop control lands, or if MoveIt
+needs tighter controller integration. URDF link lengths are placeholders until
+measured.
+

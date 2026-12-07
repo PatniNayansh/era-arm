@@ -1,0 +1,7 @@
+era_arm_bridge:
+  ros__parameters:
+    port: /dev/ttyUSB0
+    baud: 115200
+    use_mock: false
+    rate_hz: 50.0   # matches the firmware's 50 Hz control loop
+    clamp: true     # clamp out-of-range targets to joint limits instead of rejecting

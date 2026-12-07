@@ -1,0 +1,32 @@
+"""View and pose the URDF in RViz with sliders — no hardware, no bridge.
+
+    ros2 launch era_arm_ros display.launch.py
+
+Use this to check the model (axes, limits, link lengths) against the real arm.
+"""
+
+import os
+
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch_ros.actions import Node
+
+
+def generate_launch_description():
+    share = get_package_share_directory("era_arm_ros")
+    with open(os.path.join(share, "urdf", "era_arm.urdf")) as f:
+        robot_description = f.read()
+
+    return LaunchDescription([
+        Node(
+            package="robot_state_publisher",
+            executable="robot_state_publisher",
+            parameters=[{"robot_description": robot_description}],
+        ),
+        Node(package="joint_state_publisher_gui", executable="joint_state_publisher_gui"),
+        Node(
+            package="rviz2",
+            executable="rviz2",
+            arguments=["-d", os.path.join(share, "rviz", "era_arm.rviz")],
+        ),
+    ])

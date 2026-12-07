@@ -15,6 +15,7 @@ and tested on its own.
 | **L4** teleop | `era_arm/teleop/` | drive the arm, record demonstrations | complete, tested |
 | **L5** train | `era_arm/train/` | train policies via LeRobot | CLI wrapper (needs GPU) |
 | **L6** eval | `era_arm/eval/` | run a trained policy on the arm | complete, tested |
+| ROS 2 | `ros2/era_arm_ros/` | ROS 2 Jazzy bridge (`/joint_states`, `FollowJointTrajectory`), URDF, launch files | bridge + mock tested; URDF geometry placeholder |
 
 Each layer has its own README with details; design rationale lives in
 [`docs/decisions.md`](docs/decisions.md).
@@ -75,3 +76,12 @@ instead of `FakeArm()`, and `OpenCVCamera(...)` instead of `MockCamera()`. Calib
 joint limits (`era_arm/driver/protocol.py`) and encoder offsets
 (`scripts/calibrate.py`) once wired. See `docs/decisions.md` for the WSL→native-Ubuntu
 plan (USB cameras need native Ubuntu).
+
+## ROS 2
+
+The arm can also be driven from ROS 2 (Jazzy on Ubuntu 24.04). The `era_arm_ros`
+package wraps the Layer 2 driver as a node that publishes `/joint_states` and runs a
+`FollowJointTrajectory` action server (the interface MoveIt uses). It ships with a
+URDF and launch files. Try it with no hardware:
+`ros2 launch era_arm_ros bridge.launch.py use_mock:=true rviz:=true`. Setup and
+details are in [`ros2/README.md`](ros2/README.md).
