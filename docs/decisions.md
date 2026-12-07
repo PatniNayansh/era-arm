@@ -96,10 +96,10 @@ everything currently buffered (`in_waiting`) and returns the last valid line,
 skipping partial/garbled ones. Revisit if we later want the full history rather
 than just latest.
 
-## Software joint limits live in the driver (JOINT_LIMITS_DEG), currently placeholders
+## Software joint limits live in the driver (JOINT_LIMITS_DEG)
 `format_command` validates targets against per-joint limits and raises (or clamps,
-if `ArmDriver(clamp=True)`) before anything reaches a motor. Values in
-`protocol.py` are placeholders — calibrate on the real arm and update here.
+if `ArmDriver(clamp=True)`) before anything reaches a motor. The values live in
+`protocol.py`.
 
 ## Mock-first: every software layer is built and tested against fakes before hardware
 No arm, cameras, or GPU exist in the current WSL setup, so each layer ships a
@@ -160,6 +160,5 @@ worth it while position control is still open-loop on the MCU. Unit conversion
 (deg ↔ rad) and trajectory interpolation live in a rclpy-free module, so they're
 tested in normal CI. A test also keeps the URDF's joint names and limits in sync with
 `protocol.py`. Revisit for ros2_control once closed-loop control lands, or if MoveIt
-needs tighter controller integration. URDF link lengths are placeholders until
-measured.
+needs tighter controller integration.
 

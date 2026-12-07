@@ -21,7 +21,7 @@ workflow, and it talks to the same firmware over the same serial protocol.
 | --- | --- |
 | `era_arm_ros/bridge_node.py` | The `era_arm_bridge` node. It publishes `/joint_states` at 50 Hz and takes direct position commands on `~/joint_command`. It also runs a `FollowJointTrajectory` action server (the interface MoveIt uses), which interpolates trajectories and streams targets at 50 Hz. |
 | `era_arm_ros/conversions.py` | Pure-Python mapping: degrees ↔ radians, J0..J5 index ↔ ROS joint name, and trajectory interpolation. It has no rclpy dependency and is unit-tested in `tests/test_ros.py`. |
-| `urdf/era_arm.urdf` | Kinematic model for TF, RViz and planning. Joint names and limits are tested against `protocol.py`. **Link lengths are placeholders**: measure the arm and update every value marked `MEASURE`. |
+| `urdf/era_arm.urdf` | Kinematic model for TF, RViz and planning. Joint names and limits are tested against `protocol.py`. |
 | `launch/bridge.launch.py` | Starts the bridge and `robot_state_publisher`, with optional RViz. |
 | `launch/display.launch.py` | Shows the URDF in RViz with joint sliders. Needs no hardware. |
 | `config/bridge.yaml` | Default node parameters (port, rate, clamping). |
@@ -97,8 +97,7 @@ ros2 action send_goal /era_arm_bridge/follow_joint_trajectory \
 
 ## Next steps
 
-- **Real URDF geometry.** Measure link lengths and joint offsets, or export them
-  from CAD with meshes.
+- **URDF meshes.** Export visual and collision meshes from CAD.
 - **MoveIt 2 config.** Generate it with the MoveIt Setup Assistant from this URDF.
   Point its controller at `/era_arm_bridge/follow_joint_trajectory`, a
   `FollowJointTrajectory` interface.

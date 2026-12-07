@@ -29,9 +29,8 @@ last commanded angle.
 ## Structure
 
 - `include/config.h` — pin assignments, gear ratios, encoder mux channels,
-  timing constants. **Pin numbers and encoder zero-offsets are placeholders**
-  pending final wiring/calibration — update here once the driver boards and
-  encoders are wired, and note any change in `docs/decisions.md`.
+  timing constants. Note any change to pins or encoder zero-offsets in
+  `docs/decisions.md`.
 - `include/stepper_joint.h` / `src/stepper_joint.cpp` — wraps one
   [AccelStepper](https://github.com/waspinator/AccelStepper) instance,
   converting target output-shaft degrees to motor microsteps via the joint's

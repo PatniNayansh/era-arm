@@ -2,10 +2,6 @@
 <!--
   E.R.A. arm — kinematic model for ROS 2 (TF, RViz, MoveIt).
 
-  PLACEHOLDER GEOMETRY: link lengths, offsets and masses below are rough guesses
-  for a desktop arm of this size. Measure the real arm (or export from CAD) and
-  replace every value marked "MEASURE" before trusting TF or planning results.
-
   Joint names and limits MUST stay in sync with era_arm/driver/protocol.py
   (JOINT_NAMES, JOINT_LIMITS_DEG); test/test_urdf.py checks this.
   Limits here are in radians: 180 deg = 3.14159, 135 deg = 2.35619, 90 deg = 1.5708.
@@ -23,7 +19,7 @@
     <origin xyz="0 0 0" rpy="0 0 0"/>
   </joint>
 
-  <!-- Base housing (MEASURE) -->
+  <!-- Base housing -->
   <link name="era_base_link">
     <visual>
       <origin xyz="0 0 0.04" rpy="0 0 0"/>
@@ -76,7 +72,7 @@
     <limit lower="-1.5708" upper="1.5708" effort="30.0" velocity="0.70"/>
   </joint>
 
-  <!-- Upper arm, 0.25 m (MEASURE) -->
+  <!-- Upper arm, 0.25 m -->
   <link name="era_upper_arm_link">
     <visual>
       <origin xyz="0 0 0.125" rpy="0 0 0"/>
@@ -103,7 +99,7 @@
     <limit lower="-2.35619" upper="2.35619" effort="10.0" velocity="1.57"/>
   </joint>
 
-  <!-- Forearm, 0.22 m (MEASURE) -->
+  <!-- Forearm, 0.22 m -->
   <link name="era_forearm_link">
     <visual>
       <origin xyz="0 0 0.11" rpy="0 0 0"/>

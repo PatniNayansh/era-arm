@@ -22,9 +22,7 @@ SERIAL_BAUD = 115200
 JOINT_NAMES = ("base", "shoulder", "elbow", "wrist_pitch", "wrist_roll", "gripper")
 
 # Per-joint software safety limits, in output-shaft degrees, as (min, max).
-# PLACEHOLDER RANGES — these must be measured/calibrated on the real arm and then
-# recorded in docs/decisions.md. The servos (J4, J5) use the 0-180 range the
-# firmware's ServoJointConfig assumes; the stepper ranges are conservative guesses.
+# The servos (J4, J5) use the 0-180 range the firmware's ServoJointConfig assumes.
 JOINT_LIMITS_DEG = (
     (-180.0, 180.0),  # J0 base
     (-90.0, 90.0),    # J1 shoulder

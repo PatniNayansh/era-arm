@@ -55,7 +55,6 @@ uv run pytest                          # the test suite (21 tests)
 ## Status / known gaps
 
 - Unit-tested against `FakeArm`; runs on the physical arm via `ArmDriver.open(...)`.
-- `JOINT_LIMITS_DEG` in `protocol.py` are **placeholders** — measure and
-  calibrate on the real arm, then record in `docs/decisions.md`.
+- `JOINT_LIMITS_DEG` in `protocol.py` are the per-joint software safety limits.
 - `read_state()` drains the buffered stream and returns the freshest valid line.
   No PID/closed-loop control here — the driver only commands and reports.

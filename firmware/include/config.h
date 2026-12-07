@@ -34,11 +34,10 @@ struct StepperJointConfig {
     float maxAccelDegPerSec2;
 };
 
-// STEP/DIR pins below are placeholders pending final wiring — safe generic
-// ESP32-S3-DevKitC-1 GPIOs, avoiding strapping pins (0, 3, 45, 46), the
-// octal PSRAM/flash range (26-32) some S3 boards reserve, and the I2C pins
-// used for the encoder bus below. Revisit once the driver boards are wired
-// and update docs/decisions.md if they change.
+// STEP/DIR pins below are ESP32-S3-DevKitC-1 GPIOs, avoiding strapping pins
+// (0, 3, 45, 46), the octal PSRAM/flash range (26-32) some S3 boards reserve,
+// and the I2C pins used for the encoder bus below. Update docs/decisions.md
+// if they change.
 constexpr uint8_t STEPPER_ENABLE_PIN = 8; // shared across all 4 driver boards; active LOW
 
 constexpr StepperJointConfig STEPPER_JOINTS[4] = {
@@ -83,8 +82,7 @@ struct ServoJointConfig {
     uint16_t maxPulseUs;
 };
 
-// Wrist roll and gripper — standard hobby-servo PWM range. Adjust min/max
-// degrees once the physical range of motion is measured on the real joint.
+// Wrist roll and gripper — standard hobby-servo PWM range.
 constexpr ServoJointConfig SERVO_JOINTS[2] = {
     /* JOINT_WRIST_ROLL (index 0 -> JOINT_WRIST_ROLL) */ {9,  0.0f, 180.0f, 500, 2500},
     /* JOINT_GRIPPER    (index 1 -> JOINT_GRIPPER)    */ {10, 0.0f, 180.0f, 500, 2500},

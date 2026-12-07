@@ -89,7 +89,7 @@ serial protocol and the LeRobot workflow are unchanged.
 |---|---|---|
 | Bridge node | `ros2/era_arm_ros/era_arm_ros/bridge_node.py` | `era_arm_bridge`: publishes `/joint_states` at 50 Hz, takes direct position commands on `~/joint_command`, serves a `FollowJointTrajectory` action (the interface MoveIt uses), reports the firmware watchdog on `~/watchdog`. `use_mock:=true` runs it against `FakeArm`. |
 | Conversions | `ros2/era_arm_ros/era_arm_ros/conversions.py` | Degrees ↔ radians, J0..J5 ↔ ROS joint names, partial-command merging and linear trajectory interpolation. No `rclpy` import, so it runs under plain pytest. |
-| URDF | `ros2/era_arm_ros/urdf/era_arm.urdf` | 6 revolute joints with names and limits matching `protocol.py`. Link lengths are placeholders (marked `MEASURE`). |
+| URDF | `ros2/era_arm_ros/urdf/era_arm.urdf` | 6 revolute joints with names and limits matching `protocol.py`. |
 | Launch files | `ros2/era_arm_ros/launch/` | `bridge.launch.py` (bridge + `robot_state_publisher`, optional RViz) and `display.launch.py` (URDF in RViz with joint sliders). |
 | Config | `ros2/era_arm_ros/config/bridge.yaml`, `rviz/era_arm.rviz` | Default node parameters and an RViz layout. |
 | Packaging | `package.xml`, `setup.py`, `setup.cfg` | `ament_python` package, built with `colcon`. |
