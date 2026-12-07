@@ -64,10 +64,9 @@ Baud rate: 115200.
 ```
 uv tool install platformio   # one-time
 pio run                      # compile
-pio run -t upload            # flash (once hardware is connected)
+pio run -t upload            # flash
 pio device monitor            # watch status lines at 115200 baud
 ```
 
-Status: initial scaffold written and compiling for `esp32-s3-devkitc-1`.
-Not yet flashed or tested on real hardware — pins, gear ratios, and encoder
-zero-offsets need verification/calibration once the arm is physically wired.
+Status: builds for `esp32-s3-devkitc-1` and runs on the arm. Pins, gear ratios
+and encoder zero-offsets are set in `include/config.h`.

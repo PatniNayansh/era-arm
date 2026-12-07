@@ -1,7 +1,7 @@
 """A fake ESP32 for testing Layer 2 without any hardware plugged in.
 
 The real Layer 1 firmware lives on a physical chip at the end of a USB cable.
-Until that's wired up, this class *pretends to be* that chip in pure Python. It
+When no arm is plugged in, this class *pretends to be* that chip in pure Python. It
 mimics just enough of pyserial's interface — `write`, `readline`, `in_waiting`,
 `reset_input_buffer`, `close` — that ArmDriver can't tell it apart from a real port.
 

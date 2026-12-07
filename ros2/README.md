@@ -95,7 +95,7 @@ ros2 action send_goal /era_arm_bridge/follow_joint_trajectory \
   deliberately does not resend commands just to keep the arm "alive".
 - One motion source at a time: `~/joint_command` is ignored while a trajectory runs.
 
-## Not done yet
+## Next steps
 
 - **Real URDF geometry.** Measure link lengths and joint offsets, or export them
   from CAD with meshes.

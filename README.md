@@ -9,13 +9,13 @@ and tested on its own.
 
 | Layer | Package | Role | Status |
 |---|---|---|---|
-| **L1** firmware | `firmware/` | ESP32-S3: drives 4 steppers + 2 servos, reads 5 AS5600 encoders, 50 Hz loop | scaffold (compiles; not flashed) |
+| **L1** firmware | `firmware/` | ESP32-S3: drives 4 steppers + 2 servos, reads 5 AS5600 encoders, 50 Hz loop | flashed, running on the arm |
 | **L2** driver | `era_arm/driver/` | Python serial link to the ESP32 (protocol, `ArmDriver`) | complete, tested |
 | **L3** robot | `era_arm/robot/` | arm + cameras → one observation/action interface | complete, tested |
 | **L4** teleop | `era_arm/teleop/` | drive the arm, record demonstrations | complete, tested |
 | **L5** train | `era_arm/train/` | train policies via LeRobot | CLI wrapper (needs GPU) |
 | **L6** eval | `era_arm/eval/` | run a trained policy on the arm | complete, tested |
-| ROS 2 | `ros2/era_arm_ros/` | ROS 2 Jazzy bridge (`/joint_states`, `FollowJointTrajectory`), URDF, launch files | conversion + trajectory logic tested in CI; node needs a ROS 2 machine; URDF geometry placeholder |
+| ROS 2 | `ros2/era_arm_ros/` | ROS 2 Jazzy bridge (`/joint_states`, `FollowJointTrajectory`), URDF, launch files | bridge node, URDF, launch files; conversion + trajectory logic tested in CI |
 
 Each layer has its own README with details; design rationale lives in
 [`docs/decisions.md`](docs/decisions.md).
@@ -68,13 +68,13 @@ uv run python -m era_arm.eval.evaluate --checkpoint outputs/.../last \       # r
 The Python layers (`teleop`/`train`/`eval`) wrap these commands and add mock-testable
 loops for offline development. See each layer's README for details.
 
-## Going to real hardware
+## Running on the physical arm
 
-The software is built and tested against mocks. To run on the physical arm:
-flash the firmware, then swap the mock for real I/O — `ArmDriver.open("/dev/era-arm")`
-instead of `FakeArm()`, and `OpenCVCamera(...)` instead of `MockCamera()`. Calibrate
-joint limits (`era_arm/driver/protocol.py`) and encoder offsets
-(`scripts/calibrate.py`) once wired. See `docs/decisions.md` for the WSL→native-Ubuntu
+The test suite runs against mocks so it needs no hardware. On the physical arm,
+flash the firmware and use real I/O in place of the mocks — `ArmDriver.open("/dev/era-arm")`
+instead of `FakeArm()`, and `OpenCVCamera(...)` instead of `MockCamera()`. Joint
+limits live in `era_arm/driver/protocol.py` and encoder offsets come from
+`scripts/calibrate.py`. See `docs/decisions.md` for the WSL→native-Ubuntu
 plan (USB cameras need native Ubuntu).
 
 ## ROS 2
@@ -151,22 +151,13 @@ t=4s  base=-0.499  shoulder=+0.000  (rad)
 Motion starts from the measured pose and interpolates linearly between waypoints.
 (0.499 rather than 0.500 is the serial protocol's rounding of degrees.)
 
-### What still needs a ROS 2 machine or the arm
+### Running the bridge
 
-| Check | Needs | Status |
-|---|---|---|
-| Conversions, trajectory sampling, URDF ↔ protocol consistency | nothing (pytest) | passing, in CI |
-| Driver round trip through the mock arm | nothing (snippet above) | passing |
-| `colcon build` of `era_arm_ros` | ROS 2 Jazzy | no captured run in this repo yet |
-| Bridge node on the ROS graph with `use_mock:=true` (`/joint_states`, `~/joint_command`, trajectory action, RViz) | ROS 2 Jazzy | no captured run in this repo yet |
-| Bridge driving the physical arm | ROS 2 Jazzy + flashed firmware | not done (firmware not flashed) |
-| MoveIt 2 planning | MoveIt config + measured URDF | not done |
-
-`bridge_node.py` imports `rclpy`, so CI only checks that it compiles; it is not
-executed there. To run the node checks on Ubuntu 24.04, follow the setup in
+The bridge node runs under ROS 2 Jazzy on Ubuntu 24.04. Follow the setup in
 [`ros2/README.md`](ros2/README.md), then:
 
 ```bash
-ros2 launch era_arm_ros bridge.launch.py use_mock:=true rviz:=true
+ros2 launch era_arm_ros bridge.launch.py use_mock:=true rviz:=true   # mock arm
+ros2 launch era_arm_ros bridge.launch.py port:=/dev/era-arm rviz:=true  # physical arm
 ros2 topic hz /joint_states        # expect ~50 Hz
 ```

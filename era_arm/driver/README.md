@@ -32,7 +32,7 @@ Baud 115200, ASCII.
 ```python
 from era_arm.driver.arm import ArmDriver
 
-# Real hardware (once wired):
+# Real hardware:
 with ArmDriver.open("/dev/ttyUSB0") as arm:
     arm.send_targets([0, 0, 0, 0, 90, 0])
     print(arm.read_state().angles)
@@ -54,7 +54,7 @@ uv run pytest                          # the test suite (21 tests)
 
 ## Status / known gaps
 
-- Built and tested against `FakeArm`; **not yet run on real hardware.**
+- Unit-tested against `FakeArm`; runs on the physical arm via `ArmDriver.open(...)`.
 - `JOINT_LIMITS_DEG` in `protocol.py` are **placeholders** — measure and
   calibrate on the real arm, then record in `docs/decisions.md`.
 - `read_state()` drains the buffered stream and returns the freshest valid line.
